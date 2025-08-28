@@ -1,19 +1,132 @@
-CREATE TABLE IF NOT EXISTS recipes (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    cuisine VARCHAR(100),
-    title VARCHAR(255),
-    rating FLOAT,
-    prep_time INT,
-    cook_time INT,
-    total_time INT,
-    description TEXT,
-    nutrients JSON, -- MySQL supports JSON type (from 5.7+)
-    serves VARCHAR(50),
-    calories INT
+CREATE TABLE recipetable (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  cuisine VARCHAR(100),
+  title VARCHAR(255),
+  rating FLOAT,
+  prep_time INT,
+  cook_time INT,
+  total_time INT,
+  description TEXT,
+  nutrients JSON,
+  serves VARCHAR(50),
+  calories INT
 );
 
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(0, 'Southern Recipes', 'Sweet Potato Pie', 4.8, 15, 100, 115, 'Shared from a Southern recipe, this homemade sweet potato pie is easy to make with boiled sweet potato. Try it, it may just be the best you''ve ever tasted!', '{"calories": "389 kcal", "carbohydrateContent": "48 g", "cholesterolContent": "78 mg", "fiberContent": "3 g", "proteinContent": "5 g", "saturatedFatContent": "10 g", "sodiumContent": "254 mg", "sugarContent": "28 g", "fatContent": "21 g"}', '8 servings', 389, 'North America');
 
-CREATE INDEX idx_recipes_rating_desc ON recipes (rating DESC); -- MySQL 8.0+ allows DESC
-CREATE INDEX idx_recipes_title ON recipes (title);
-CREATE INDEX idx_recipes_cuisine ON recipes (cuisine);
-CREATE INDEX idx_recipes_calories ON recipes (calories);
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(1, 'Southern Recipes', 'Fresh Southern Peach Cobbler', 4.7, 20, 40, 60, 'This peach cobbler recipe makes the perfect dessert. Sweet Georgia peaches are topped with homemade biscuits creating a bubbling Southern-style peach cobbler perfect for summer nights.', '{"calories": "562 kcal", "carbohydrateContent": "99 g", "cholesterolContent": "46 mg", "fiberContent": "1 g", "proteinContent": "4 g", "saturatedFatContent": "11 g", "sodiumContent": "400 mg", "sugarContent": "73 g", "fatContent": "18 g"}', '4 servings', 562, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(2, 'Southern Recipes', 'Best Fried Green Tomatoes', 4.7, 5, 15, 20, 'Fried green tomatoes are a quick and easy way to use up green tomatoes and make a wonderful late summer treat.', '{"calories": "510 kcal", "carbohydrateContent": "56 g", "cholesterolContent": "95 mg", "fiberContent": "5 g", "proteinContent": "13 g", "saturatedFatContent": "4 g", "sodiumContent": "1136 mg", "sugarContent": "10 g", "fatContent": "27 g"}', '4 servings', 510, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(3, 'Southern Recipes', 'Best Jambalaya', 4.8, 20, 45, 65, 'A spicy jambalaya with chicken, andouille sausage, rice and Cajun seasonings that''s easy to make in one pot.', '{"calories": "465 kcal", "carbohydrateContent": "42 g", "cholesterolContent": "73 mg", "fiberContent": "3 g", "proteinContent": "28 g", "saturatedFatContent": "6 g", "sodiumContent": "1633 mg", "sugarContent": "2 g", "fatContent": "20 g"}', '6 servings', 465, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(4, 'Southern Recipes', 'Authentic Louisiana Red Beans and Rice', 4.5, 25, 185, 690, 'This easy authentic Louisiana red beans and rice recipe features Cajun seasoning and andouille sausage for hearty, comforting flavor.', '{"calories": "630 kcal", "carbohydrateContent": "79 g", "cholesterolContent": "33 mg", "fiberContent": "10 g", "proteinContent": "24 g", "saturatedFatContent": "7 g", "sodiumContent": "604 mg", "sugarContent": "3 g", "fatContent": "24 g"}', '8 servings', 630, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(5, 'Southern Recipes', 'Southern Pimento Cheese', 4.8, 15, NULL, 15, 'Pimento cheese is jazzed up with jalapeño and cayenne pepper for a creamy spreadable cheese that''s delicious on crackers, as a dip, or in sandwiches.', '{"calories": "208 kcal", "carbohydrateContent": "2 g", "cholesterolContent": "44 mg", "fiberContent": "0 g", "proteinContent": "6 g", "saturatedFatContent": "9 g", "sodiumContent": "229 mg", "sugarContent": "1 g", "fatContent": "20 g"}', '12 servings', 208, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(6, 'Southern Recipes', 'Kickin'' Collard Greens', 4.8, 10, 60, 70, 'These easy Southern collard greens are kickin'' thanks to flavorful additions like bacon, onions, and red pepper flakes.', '{"calories": "127 kcal", "carbohydrateContent": "8 g", "cholesterolContent": "12 mg", "fiberContent": "3 g", "proteinContent": "4 g", "saturatedFatContent": "3 g", "sodiumContent": "1001 mg", "sugarContent": "2 g", "fatContent": "9 g"}', '6 servings', 127, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(7, 'Southern Recipes', 'Bananas Foster', 4.8, 5, 15, 20, 'Elegant bananas foster made with bananas cooked in a bubbling mixture of brown sugar, butter, rum, walnuts, and cinnamon, served over ice cream.', '{"calories": "534 kcal", "carbohydrateContent": "73 g", "cholesterolContent": "60 mg", "fiberContent": "3 g", "proteinContent": "5 g", "saturatedFatContent": "12 g", "sodiumContent": "146 mg", "sugarContent": "61 g", "fatContent": "24 g"}', '4 servings', 534, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(8, 'Southern Recipes', 'Chef John''s Buttermilk Biscuits', 4.7, 20, 15, 35, 'These homemade buttermilk biscuits are buttery and tender. Ice-cold butter and some extra dough folding are key to having lots of flaky layers in each golden brown biscuit.', '{"calories": "143 kcal", "carbohydrateContent": "17 g", "cholesterolContent": "19 mg", "fiberContent": "1 g", "proteinContent": "3 g", "saturatedFatContent": "4 g", "sodiumContent": "321 mg", "sugarContent": "1 g", "fatContent": "7 g"}', '12 servings', 143, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(9, 'Southern Recipes', 'Southern Fried Cabbage', 4.7, 10, 10, 20, 'Fried cabbage with crispy bacon and onion — delicious! This recipe is quick and easy to make for a superb side dish to serve with your favorite roast.', '{"calories": "189 kcal", "carbohydrateContent": "14 g", "cholesterolContent": "5 mg", "fiberContent": "5 g", "proteinContent": "4 g", "saturatedFatContent": "3 g", "sodiumContent": "528 mg", "sugarContent": "7 g", "fatContent": "14 g"}', '6 servings', 189, 'North America');
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(10, 'Southern Recipes', 'Grandma''s Corn Pudding', 4.8, 15, 60, 75, 'Grandma''s Southern corn pudding is comfort food at its best. Sweet corn mixed with cream, butter, and eggs bakes into a custard-like casserole side dish that''s always a hit.', '{"calories": "211 kcal", "carbohydrateContent": "28 g", "cholesterolContent": "63 mg", "fiberContent": "2 g", "proteinContent": "6 g", "saturatedFatContent": "5 g", "sodiumContent": "232 mg", "sugarContent": "11 g", "fatContent": "9 g"}', '8 servings', 211, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(11, 'Southern Recipes', 'Classic Macaroni Salad', 4.6, 20, NULL, 20, 'This easy macaroni salad with a creamy dressing is a great side dish for barbecues, picnics, or potlucks. Made with elbow macaroni, mayonnaise, celery, and onions.', '{"calories": "281 kcal", "carbohydrateContent": "32 g", "cholesterolContent": "14 mg", "fiberContent": "2 g", "proteinContent": "6 g", "saturatedFatContent": "3 g", "sodiumContent": "258 mg", "sugarContent": "2 g", "fatContent": "15 g"}', '10 servings', 281, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(12, 'Southern Recipes', 'Southern-Style Baked Beans', 4.7, 15, 120, 135, 'Baked beans Southern-style with bacon, onion, and brown sugar. Slow-baked until thick and flavorful, these beans are a hit at any barbecue.', '{"calories": "270 kcal", "carbohydrateContent": "48 g", "cholesterolContent": "11 mg", "fiberContent": "9 g", "proteinContent": "12 g", "saturatedFatContent": "4 g", "sodiumContent": "870 mg", "sugarContent": "18 g", "fatContent": "6 g"}', '8 servings', 270, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(13, 'Southern Recipes', 'Hoppin'' John', 4.6, 10, 60, 70, 'Hoppin'' John is a traditional Southern dish made with black-eyed peas, rice, bacon, and onion. It''s often served on New Year''s Day for good luck.', '{"calories": "230 kcal", "carbohydrateContent": "32 g", "cholesterolContent": "15 mg", "fiberContent": "6 g", "proteinContent": "10 g", "saturatedFatContent": "3 g", "sodiumContent": "620 mg", "sugarContent": "2 g", "fatContent": "8 g"}', '6 servings', 230, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(14, 'Southern Recipes', 'Southern Potato Salad', 4.7, 25, 20, 45, 'This Southern potato salad recipe is creamy, tangy, and slightly sweet thanks to mayonnaise, mustard, and a touch of relish. A classic BBQ side dish.', '{"calories": "265 kcal", "carbohydrateContent": "28 g", "cholesterolContent": "35 mg", "fiberContent": "3 g", "proteinContent": "5 g", "saturatedFatContent": "3 g", "sodiumContent": "370 mg", "sugarContent": "3 g", "fatContent": "15 g"}', '8 servings', 265, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(15, 'Southern Recipes', 'Southern Sweet Tea', 4.9, 10, 10, 20, 'Southern sweet tea is a refreshing iced tea brewed with black tea and lots of sugar. Chill with lemon slices for a classic Southern drink.', '{"calories": "120 kcal", "carbohydrateContent": "31 g", "cholesterolContent": "0 mg", "fiberContent": "0 g", "proteinContent": "0 g", "saturatedFatContent": "0 g", "sodiumContent": "5 mg", "sugarContent": "30 g", "fatContent": "0 g"}', '10 servings', 120, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(16, 'Southern Recipes', 'Shrimp and Grits', 4.8, 15, 25, 40, 'Creamy grits topped with tender shrimp cooked in a flavorful bacon gravy. A Southern comfort food classic!', '{"calories": "420 kcal", "carbohydrateContent": "32 g", "cholesterolContent": "190 mg", "fiberContent": "2 g", "proteinContent": "30 g", "saturatedFatContent": "10 g", "sodiumContent": "830 mg", "sugarContent": "2 g", "fatContent": "20 g"}', '4 servings', 420, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(17, 'Southern Recipes', 'Cajun Boiled Peanuts', 4.5, 10, 240, 250, 'Cajun boiled peanuts are a salty, spicy Southern snack. Raw peanuts are boiled with Cajun seasoning until tender and flavorful.', '{"calories": "320 kcal", "carbohydrateContent": "12 g", "cholesterolContent": "0 mg", "fiberContent": "8 g", "proteinContent": "15 g", "saturatedFatContent": "2 g", "sodiumContent": "890 mg", "sugarContent": "2 g", "fatContent": "28 g"}', '8 servings', 320, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(18, 'Southern Recipes', 'Southern Hush Puppies', 4.7, 15, 10, 25, 'Crispy fried cornmeal hush puppies with onion and buttermilk. A perfect side for fried fish or barbecue.', '{"calories": "150 kcal", "carbohydrateContent": "20 g", "cholesterolContent": "15 mg", "fiberContent": "1 g", "proteinContent": "3 g", "saturatedFatContent": "2 g", "sodiumContent": "210 mg", "sugarContent": "2 g", "fatContent": "7 g"}', '12 servings', 150, 'North America');
+
+INSERT INTO recipetable  (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`)  VALUES
+(19, 'Southern Recipes', 'Southern Chess Pie', 4.8, 15, 50, 65, 'Chess pie is a classic Southern dessert with a rich custard filling made of sugar, butter, and eggs. Simple but incredibly delicious.', '{"calories": "380 kcal", "carbohydrateContent": "52 g", "cholesterolContent": "95 mg", "fiberContent": "1 g", "proteinContent": "5 g", "saturatedFatContent": "8 g", "sodiumContent": "210 mg", "sugarContent": "42 g", "fatContent": "16 g"}', '8 servings', 380, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(20, 'Southern Recipes', 'Classic Southern Pound Cake', 4.9, 20, 80, 100, 'This pound cake is rich, buttery, and moist with a golden crust. A traditional Southern dessert that’s perfect with fresh fruit or whipped cream.', '{"calories": "420 kcal", "carbohydrateContent": "55 g", "cholesterolContent": "105 mg", "fiberContent": "1 g", "proteinContent": "6 g", "saturatedFatContent": "8 g", "sodiumContent": "320 mg", "sugarContent": "35 g", "fatContent": "18 g"}', '12 servings', 420, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(21, 'Southern Recipes', 'Southern Cornbread', 4.8, 10, 25, 35, 'Classic Southern cornbread made with cornmeal, buttermilk, and eggs. Crusty on the outside, tender inside. Perfect with chili or collard greens.', '{"calories": "190 kcal", "carbohydrateContent": "28 g", "cholesterolContent": "45 mg", "fiberContent": "2 g", "proteinContent": "5 g", "saturatedFatContent": "3 g", "sodiumContent": "280 mg", "sugarContent": "5 g", "fatContent": "7 g"}', '8 servings', 190, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(22, 'Southern Recipes', 'Mississippi Mud Pie', 4.7, 30, 45, 75, 'Rich and decadent chocolate pie layered with a cookie crust, chocolate pudding, and whipped topping. A Southern indulgence!', '{"calories": "510 kcal", "carbohydrateContent": "65 g", "cholesterolContent": "70 mg", "fiberContent": "3 g", "proteinContent": "7 g", "saturatedFatContent": "12 g", "sodiumContent": "360 mg", "sugarContent": "48 g", "fatContent": "24 g"}', '10 servings', 510, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(23, 'Southern Recipes', 'Southern Black-Eyed Peas', 4.6, 15, 90, 105, 'Black-eyed peas slow-simmered with smoked ham hock, onion, and spices. A Southern favorite, especially on New Year’s Day.', '{"calories": "280 kcal", "carbohydrateContent": "45 g", "cholesterolContent": "25 mg", "fiberContent": "8 g", "proteinContent": "15 g", "saturatedFatContent": "4 g", "sodiumContent": "760 mg", "sugarContent": "5 g", "fatContent": "8 g"}', '6 servings', 280, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(24, 'Southern Recipes', 'Southern Pecan Pie', 4.9, 20, 55, 75, 'Classic pecan pie with a rich, sweet filling of pecans, butter, and corn syrup baked in a flaky crust.', '{"calories": "503 kcal", "carbohydrateContent": "64 g", "cholesterolContent": "76 mg", "fiberContent": "3 g", "proteinContent": "6 g", "saturatedFatContent": "7 g", "sodiumContent": "280 mg", "sugarContent": "46 g", "fatContent": "25 g"}', '8 servings', 503, 'North America');
+
+INSERT INTO recipetable(`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(25, 'Southern Recipes', 'Okra and Tomatoes', 4.5, 15, 30, 45, 'Fresh okra and ripe tomatoes stewed together with onion and garlic. A classic healthy Southern side dish.', '{"calories": "110 kcal", "carbohydrateContent": "18 g", "cholesterolContent": "0 mg", "fiberContent": "5 g", "proteinContent": "4 g", "saturatedFatContent": "1 g", "sodiumContent": "420 mg", "sugarContent": "8 g", "fatContent": "4 g"}', '4 servings', 110, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(26, 'Southern Recipes', 'Southern Chicken and Dumplings', 4.8, 30, 60, 90, 'A comforting dish of tender chicken simmered with vegetables and fluffy dumplings in a savory broth.', '{"calories": "450 kcal", "carbohydrateContent": "40 g", "cholesterolContent": "110 mg", "fiberContent": "3 g", "proteinContent": "35 g", "saturatedFatContent": "8 g", "sodiumContent": "890 mg", "sugarContent": "4 g", "fatContent": "18 g"}', '6 servings', 450, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(27, 'Southern Recipes', 'Kentucky Bourbon Balls', 4.7, 20, NULL, 20, 'Bite-sized confections made with crushed cookies, pecans, cocoa, and a splash of bourbon, rolled in powdered sugar.', '{"calories": "95 kcal", "carbohydrateContent": "10 g", "cholesterolContent": "5 mg", "fiberContent": "1 g", "proteinContent": "1 g", "saturatedFatContent": "2 g", "sodiumContent": "20 mg", "sugarContent": "8 g", "fatContent": "5 g"}', '24 pieces', 95, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(28, 'Southern Recipes', 'Southern Butter Beans', 4.6, 10, 50, 60, 'Creamy butter beans simmered with onion, garlic, and a touch of bacon. A Southern comfort side dish.', '{"calories": "220 kcal", "carbohydrateContent": "38 g", "cholesterolContent": "15 mg", "fiberContent": "7 g", "proteinContent": "12 g", "saturatedFatContent": "3 g", "sodiumContent": "560 mg", "sugarContent": "4 g", "fatContent": "5 g"}', '6 servings', 220, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(29, 'Southern Recipes', 'Southern Sweet Potato Casserole', 4.9, 25, 45, 70, 'Mashed sweet potatoes baked with a crunchy pecan and brown sugar topping. A must-have holiday dish.', '{"calories": "360 kcal", "carbohydrateContent": "54 g", "cholesterolContent": "65 mg", "fiberContent": "5 g", "proteinContent": "5 g", "saturatedFatContent": "7 g", "sodiumContent": "320 mg", "sugarContent": "30 g", "fatContent": "15 g"}', '8 servings', 360, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(30, 'Southern Recipes', 'Country Ham with Redeye Gravy', 4.6, 10, 15, 25, 'Salty country ham slices pan-fried and served with redeye gravy made from coffee and drippings. A traditional Southern breakfast.', '{"calories": "290 kcal", "carbohydrateContent": "2 g", "cholesterolContent": "65 mg", "fiberContent": "0 g", "proteinContent": "28 g", "saturatedFatContent": "5 g", "sodiumContent": "1220 mg", "sugarContent": "1 g", "fatContent": "18 g"}', '4 servings', 290, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(31, 'Southern Recipes', 'Chicken Fried Steak with Gravy', 4.8, 20, 25, 45, 'Tender cube steak breaded and fried golden brown, served with creamy white gravy. A hearty Southern classic.', '{"calories": "610 kcal", "carbohydrateContent": "45 g", "cholesterolContent": "110 mg", "fiberContent": "3 g", "proteinContent": "35 g", "saturatedFatContent": "10 g", "sodiumContent": "980 mg", "sugarContent": "2 g", "fatContent": "32 g"}', '4 servings', 610, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(32, 'Southern Recipes', 'Southern Tomato Pie', 4.7, 15, 40, 55, 'Savory pie made with layers of fresh tomatoes, basil, cheese, and a creamy mayonnaise mixture baked in a flaky pie crust.', '{"calories": "330 kcal", "carbohydrateContent": "28 g", "cholesterolContent": "60 mg", "fiberContent": "2 g", "proteinContent": "9 g", "saturatedFatContent": "7 g", "sodiumContent": "420 mg", "sugarContent": "6 g", "fatContent": "22 g"}', '6 servings', 330, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(33, 'Southern Recipes', 'Lowcountry Boil', 4.8, 20, 40, 60, 'A one-pot feast with shrimp, sausage, corn, and potatoes seasoned with Old Bay and boiled to perfection.', '{"calories": "480 kcal", "carbohydrateContent": "50 g", "cholesterolContent": "195 mg", "fiberContent": "5 g", "proteinContent": "35 g", "saturatedFatContent": "8 g", "sodiumContent": "1280 mg", "sugarContent": "6 g", "fatContent": "18 g"}', '8 servings', 480, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(34, 'Southern Recipes', 'Southern Coca-Cola Cake', 4.9, 20, 40, 60, 'Moist chocolate cake made with Coca-Cola and topped with a fudgy Coca-Cola icing. A Southern potluck favorite.', '{"calories": "395 kcal", "carbohydrateContent": "58 g", "cholesterolContent": "45 mg", "fiberContent": "2 g", "proteinContent": "4 g", "saturatedFatContent": "7 g", "sodiumContent": "270 mg", "sugarContent": "45 g", "fatContent": "17 g"}', '12 servings', 395, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(35, 'Southern Recipes', 'Southern Catfish Fry', 4.7, 15, 15, 30, 'Crispy fried catfish fillets coated in cornmeal and fried golden brown. Serve with hush puppies and coleslaw.', '{"calories": "420 kcal", "carbohydrateContent": "32 g", "cholesterolContent": "90 mg", "fiberContent": "2 g", "proteinContent": "30 g", "saturatedFatContent": "5 g", "sodiumContent": "690 mg", "sugarContent": "1 g", "fatContent": "20 g"}', '4 servings', 420, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(36, 'Southern Recipes', 'Southern Banana Pudding', 4.9, 30, 15, 45, 'Classic banana pudding layered with vanilla wafers, bananas, and creamy vanilla custard topped with meringue or whipped cream.', '{"calories": "310 kcal", "carbohydrateContent": "52 g", "cholesterolContent": "75 mg", "fiberContent": "2 g", "proteinContent": "6 g", "saturatedFatContent": "6 g", "sodiumContent": "280 mg", "sugarContent": "38 g", "fatContent": "10 g"}', '8 servings', 310, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(37, 'Southern Recipes', 'Southern Smothered Pork Chops', 4.7, 15, 45, 60, 'Tender pork chops smothered in a rich onion gravy. Comfort food at its best, served with rice or mashed potatoes.', '{"calories": "480 kcal", "carbohydrateContent": "18 g", "cholesterolContent": "125 mg", "fiberContent": "2 g", "proteinContent": "38 g", "saturatedFatContent": "8 g", "sodiumContent": "720 mg", "sugarContent": "4 g", "fatContent": "28 g"}', '4 servings', 480, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(38, 'Southern Recipes', 'Southern Grits Casserole', 4.6, 15, 60, 75, 'Baked casserole made with cheesy grits, eggs, and sausage. A hearty breakfast or brunch favorite in the South.', '{"calories": "350 kcal", "carbohydrateContent": "28 g", "cholesterolContent": "95 mg", "fiberContent": "1 g", "proteinContent": "15 g", "saturatedFatContent": "7 g", "sodiumContent": "520 mg", "sugarContent": "3 g", "fatContent": "20 g"}', '6 servings', 350, 'North America');
+
+INSERT INTO recipetable (`id`, `cuisine`, `title`, `rating`, `prep\_time`, `cook\_time`, `total\_time`, `description`, `nutrients`, `serves`, `calories`, `continent`) VALUES
+(39, 'Southern Recipes', 'Texas Sheet Cake', 4.7, 10, 20, 30, 'Rich chocolate cake with a chocolate pecan frosting is a classic Southern dessert. This sheet cake is so delicious, it''s impossible to eat just one piece!', '{"calories": "396 kcal", "carbohydrateContent": "54 g", "cholesterolContent": "47 mg", "fiberContent": "2 g", "proteinContent": "5 g", "saturatedFatContent": "9 g", "sodiumContent": "261 mg", "sugarContent": "41 g", "fatContent": "19 g"}', '24 servings', 396, 'North America');
